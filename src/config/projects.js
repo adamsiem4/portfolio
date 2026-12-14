@@ -1,7 +1,8 @@
-import hedgeHopImage from '../assets/hedgehop.webp';
-import hedgeHopLearningImage from '../assets/hedgehop2.webp';
 import homeLabDashboardImage from '../assets/homelabdash.webp';
 import homeLabImage from '../assets/homelabrack.webp';
+import nstoreCatalogImage from '../assets/nstore.webp';
+import nstoreHomeImage from '../assets/nstore-home.webp';
+import nstoreProductImage from '../assets/nstore-product.webp';
 import piOledImage from '../assets/pi5.webp';
 import piOledCodeImage from '../assets/pi5code.webp';
 import touchOfBeautyImage from '../assets/touchofbeauty.webp';
@@ -62,6 +63,36 @@ export const projects = [
 		],
 	},
 	{
+		slug: 'nstore',
+		title: 'NStore',
+		eyebrow: 'Live website',
+		description: 'Online store with 50 household products, a searchable catalog, and Stripe Checkout.',
+		role: 'Full-stack development',
+		challenge: 'Confirm payments even if customers close the checkout tab.',
+		outcome: 'Verified Stripe webhooks update payment records in PostgreSQL.',
+		technologies: ['Next.js', 'TypeScript', 'PostgreSQL', 'Stripe'],
+		liveUrl: 'https://nstore-dev.netlify.app/',
+		source: {
+			provider: 'github',
+			url: 'https://github.com/adamsiem4/nstore',
+			private: false,
+		},
+		images: [
+			{
+				src: nstoreHomeImage,
+				alt: 'NStore homepage with the headline “Less chore. More living.” on a deep green background',
+			},
+			{
+				src: nstoreCatalogImage,
+				alt: 'NStore catalog with kitchen appliances, prices, and add-to-cart buttons',
+			},
+			{
+				src: nstoreProductImage,
+				alt: 'NStore product page with a sage green stand mixer, its price, and specifications',
+			},
+		],
+	},
+	{
 		slug: 'pi-oled-stats-sh1106',
 		title: 'Raspberry Pi Monitor',
 		eyebrow: 'Python script',
@@ -83,32 +114,6 @@ export const projects = [
 			{
 				src: piOledCodeImage,
 				alt: 'Python source code for the Raspberry Pi SH1106 status display',
-			},
-		],
-	},
-	{
-		slug: 'hedgehop',
-		title: 'HedgeHop',
-		eyebrow: 'Live website',
-		description: 'Language-learning platform with flashcards, lessons, progress tracking, and daily streaks.',
-		role: 'Frontend and Firebase development',
-		challenge: 'Retain learning progress for both guests and signed-in users.',
-		outcome: 'Shipped a responsive Firebase app with lessons, streaks, and synced user data.',
-		technologies: ['React', 'JavaScript', 'Tailwind CSS', 'Firebase'],
-		liveUrl: 'https://hedgehop.vercel.app',
-		source: {
-			provider: 'github',
-			url: 'https://github.com/adamsiem4/hedgehop',
-			private: false,
-		},
-		images: [
-			{
-				src: hedgeHopImage,
-				alt: 'HedgeHop language-learning dashboard',
-			},
-			{
-				src: hedgeHopLearningImage,
-				alt: 'HedgeHop learning interface',
 			},
 		],
 	},

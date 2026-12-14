@@ -187,6 +187,18 @@ const projectCopyPl = {
 			'Własna szafa rack z serwerami, sprzętem sieciowym i macierzą dyskową',
 		],
 	},
+	nstore: {
+		eyebrow: 'Strona internetowa',
+		description: 'Sklep z 50 produktami do domu, wyszukiwarką i płatnościami Stripe Checkout.',
+		role: 'Programowanie full-stack',
+		challenge: 'Potwierdzić płatność, nawet gdy klient zamknie kartę przeglądarki.',
+		outcome: 'Po weryfikacji podpisu webhooka Stripe sklep aktualizuje status płatności w PostgreSQL.',
+		imageAlts: [
+			'Strona główna NStore z hasłem „Less chore. More living.” na ciemnozielonym tle',
+			'Katalog NStore ze sprzętem kuchennym, cenami i przyciskami dodawania do koszyka',
+			'Karta zielonego miksera planetarnego w NStore z ceną i parametrami urządzenia',
+		],
+	},
 	'pi-oled-stats-sh1106': {
 		title: 'Monitor Raspberry Pi',
 		eyebrow: 'Skrypt w Pythonie',
@@ -197,17 +209,6 @@ const projectCopyPl = {
 		imageAlts: [
 			'Statystyki systemu Raspberry Pi na wyświetlaczu OLED SH1106',
 			'Kod skryptu w Pythonie obsługującego wyświetlacz SH1106 na Raspberry Pi',
-		],
-	},
-	hedgehop: {
-		eyebrow: 'Strona internetowa',
-		description: 'Platforma do nauki języków z fiszkami, lekcjami, śledzeniem postępów i licznikiem kolejnych dni nauki.',
-		role: 'Programowanie frontendu i integracja z Firebase',
-		challenge: 'Zapisywać postępy nauki gości i zalogowanych użytkowników.',
-		outcome: 'Responsywna aplikacja oparta na Firebase z lekcjami, licznikiem kolejnych dni nauki i synchronizacją danych użytkowników.',
-		imageAlts: [
-			'Panel nauki języków HedgeHop',
-			'Interfejs nauki w HedgeHop',
 		],
 	},
 };
