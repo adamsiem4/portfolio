@@ -141,6 +141,15 @@ for (const viewport of [
 		for (const path of ['/', '/en/', '/404.html']) {
 			await openPage(page, path);
 
+			if (path !== '/404.html') {
+				const deck = page.locator('[data-project-deck]');
+				const cover = deck.locator('img').first();
+				await expect(deck).toHaveAttribute('data-defer-images', '');
+				await deck.scrollIntoViewIfNeeded();
+				await expect(cover).toBeVisible();
+				await cover.evaluate((image: HTMLImageElement) => image.decode());
+			}
+
 			const brokenImages = await page.locator('img').evaluateAll(async (elements) => {
 				const images = elements as HTMLImageElement[];
 				await Promise.all(images.map((image) => {

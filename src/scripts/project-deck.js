@@ -12,6 +12,17 @@ const initializeProjectDeck = (deck) => {
 
 	const slides = Array.from(deck.querySelectorAll('[data-project-slide]'));
 	if (slides.length === 0) return;
+	// Native lazy loading can fetch the whole stack while the hero is visible.
+	// Keep the frames laid out for scroll snapping and defer just the images.
+	if ('IntersectionObserver' in window) {
+		const observer = new IntersectionObserver(([entry]) => {
+			if (!entry.isIntersecting) return;
+			observer.disconnect();
+			delete deck.dataset.deferImages;
+		}, { rootMargin: '600px 0px' });
+		deck.dataset.deferImages = '';
+		observer.observe(deck);
+	}
 	const slideParts = slides.map((slide) => ({
 		content: slide.querySelector('[data-project-content]'),
 		activateButton: slide.querySelector('[data-project-activate]'),

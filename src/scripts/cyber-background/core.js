@@ -97,6 +97,7 @@ export const initCyberBackground = (canvas) => {
 	const colors = ['', '', ''];
 	// Static list: the page has no client router, so quiet blocks never change.
 	const quietNodes = document.querySelectorAll('[data-background-quiet]');
+	const quietRects = Array(quietNodes.length).fill(null);
 	const atlas = document.createElement('canvas');
 	const atlasContext = atlas.getContext('2d');
 
@@ -175,6 +176,7 @@ export const initCyberBackground = (canvas) => {
 		wake = new Float32Array(cols * rows);
 		wakeActive = false;
 		quiet = new Float32Array(cols * rows);
+		quietRects.fill(null);
 
 		// Resizing the backing store resets context state.
 		context.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -226,18 +228,29 @@ export const initCyberBackground = (canvas) => {
 
 	// Writes each cell's dim weight from the quiet blocks: 1 inside a padded,
 	// rounded rectangle around the block, easing to 0 over QUIET_FEATHER cells
-	// outside it. Overlapping blocks keep the stronger weight. Rects are read
-	// fresh each frame because the blocks scroll under the fixed canvas; nothing
-	// here writes to layout, so the reads cannot thrash.
+	// outside it. Reuse the mask while visible blocks stay in place, including
+	// when all blocks have scrolled off the fixed canvas.
 	const markQuiet = () => {
-		quiet.fill(0);
 		const { cols, rows } = cells;
 		const cell = profile.cell;
 		const reach = (QUIET_PADDING + QUIET_FEATHER) * cell;
-		for (const node of quietNodes) {
+		let changed = false;
+		quietNodes.forEach((node, index) => {
 			const rect = node.getBoundingClientRect();
-			if (rect.bottom + reach <= 0 || rect.right + reach <= 0
-				|| rect.top - reach >= height || rect.left - reach >= width) continue;
+			const previous = quietRects[index];
+			const visible = rect.bottom + reach > 0 && rect.right + reach > 0
+				&& rect.top - reach < height && rect.left - reach < width;
+			const next = visible ? rect : null;
+			if (previous?.top !== next?.top || previous?.left !== next?.left
+				|| previous?.width !== next?.width || previous?.height !== next?.height) {
+				quietRects[index] = next;
+				changed = true;
+			}
+		});
+		if (!changed) return false;
+		quiet.fill(0);
+		for (const rect of quietRects) {
+			if (!rect) continue;
 			// Rounded rect in cell units: centre, half extents, and corner radius.
 			const halfX = (rect.right - rect.left) / cell / 2 + QUIET_PADDING;
 			const halfY = (rect.bottom - rect.top) / cell / 2 + QUIET_PADDING;
@@ -268,6 +281,7 @@ export const initCyberBackground = (canvas) => {
 				}
 			}
 		}
+		return true;
 	};
 
 	const drawBuckets = (buckets, cols, draw) => {
@@ -283,13 +297,14 @@ export const initCyberBackground = (canvas) => {
 		});
 	};
 
-	const render = (dt) => {
+	const render = (dt, scrollOnly = false) => {
 		if (!cells) return;
+		const maskChanged = quietNodes.length > 0 && markQuiet();
+		if (scrollOnly && !maskChanged) return;
 		const { cols, intensity, heat } = cells;
 		intensity.fill(0);
 		heat.fill(0);
 		scene.fill(cells);
-		if (quietNodes.length > 0) markQuiet();
 
 		tileBuckets.forEach((bucket) => {
 			bucket.length = 0;
@@ -448,7 +463,7 @@ export const initCyberBackground = (canvas) => {
 		if (frame !== 0 || scrollFrame !== 0 || !cells || quietNodes.length === 0) return;
 		scrollFrame = requestAnimationFrame(() => {
 			scrollFrame = 0;
-			if (frame === 0) render(0);
+			if (frame === 0) render(0, true);
 		});
 	}, { passive: true });
 

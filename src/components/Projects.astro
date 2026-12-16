@@ -160,6 +160,10 @@ const getInitialSlideStyle = (index: number) => {
 		cursor: grab;
 	}
 
+	.projects__deck[data-defer-images] :global(.project-card__image) {
+		display: none;
+	}
+
 	.projects__deck[data-dragging='true'] {
 		cursor: grabbing;
 	}

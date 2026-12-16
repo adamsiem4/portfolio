@@ -210,10 +210,10 @@ export const createSwarmScene = () => {
 
 	// Visits every cell whose centre lies within `reach` of (x, y).
 	const forCellsNear = (x, y, reach, visit) => {
-		const top = Math.max(0, Math.floor(y - reach));
-		const bottom = Math.min(rows - 1, Math.ceil(y + reach));
-		const left = Math.max(0, Math.floor(x - reach));
-		const right = Math.min(cols - 1, Math.ceil(x + reach));
+		const top = Math.max(0, Math.ceil(y - reach - 0.5));
+		const bottom = Math.min(rows - 1, Math.floor(y + reach - 0.5));
+		const left = Math.max(0, Math.ceil(x - reach - 0.5));
+		const right = Math.min(cols - 1, Math.floor(x + reach - 0.5));
 		for (let row = top; row <= bottom; row += 1) {
 			const dy = row + 0.5 - y;
 			for (let col = left; col <= right; col += 1) {
@@ -239,13 +239,20 @@ export const createSwarmScene = () => {
 		});
 
 		for (let index = 0; index < field.length; index += 1) {
-			if (field[index] === 0) continue;
+			// The interference multiplier stays in [0.7, 1.3]. Only the
+			// transition band needs the two sine evaluations.
+			const density = field[index] * jitter[index];
+			if (density * 1.3 <= 0.2) continue;
+			if (density * 0.7 >= 0.85) {
+				intensity[index] = 1;
+				continue;
+			}
 			// Per-cell jitter dithers the edges; a drifting interference pattern tears
 			// them into ragged, blocky fringes.
 			const col = index % cols;
 			const row = (index - col) / cols;
 			const rough = Math.sin(col * 0.9 + row * 0.3 + time * 0.7) * Math.sin(row * 1.1 - time * 0.5);
-			intensity[index] = smoothstep(0.2, 0.85, field[index] * jitter[index] * (1 + 0.3 * rough));
+			intensity[index] = smoothstep(0.2, 0.85, density * (1 + 0.3 * rough));
 		}
 
 		dust.forEach(({ index, phase }) => {
