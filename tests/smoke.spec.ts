@@ -147,6 +147,10 @@ for (const viewport of [
 				await expect(deck).toHaveAttribute('data-defer-images', '');
 				await deck.scrollIntoViewIfNeeded();
 				await expect(cover).toBeVisible();
+				// WebKit can change the responsive image source as the deck becomes visible.
+				await expect.poll(() => cover.evaluate((image: HTMLImageElement) =>
+					image.complete && image.naturalWidth > 0
+				)).toBe(true);
 				await cover.evaluate((image: HTMLImageElement) => image.decode());
 			}
 
