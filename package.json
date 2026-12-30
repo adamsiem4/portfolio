@@ -27,9 +27,9 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@lucide/astro": "1.94.0",
+    "@lucide/astro": "1.96.0",
     "astro": "7.5.3",
-    "simple-icons": "^16.41.0"
+    "simple-icons": "^16.42.0"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
